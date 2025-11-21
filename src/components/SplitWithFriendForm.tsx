@@ -1,0 +1,41 @@
+export default function SplitWithFriendForm() {
+  return (
+    <div className="min-w-2/3 bg-amber-200 py-3 px-6">
+      <h3 className="text-2xl font-semibold text-center mb-4">Split the bill with you and Rafia</h3>
+
+      <form className="grid grid-cols-3 gap-y-6">
+        <div className="col-span-2">💰 Bill Value</div>
+        <input
+          type="text"
+          className="bg-white text-gray-900"
+        />
+
+        <div className="col-span-2">🧍‍♂️ Your Expense</div>
+        <input
+          type="text"
+          className="bg-white text-gray-900"
+        />
+
+        <div className="col-span-2">🧍‍♂️ Your Expense</div>
+        <input
+          type="text"
+          className="bg-white text-gray-900"
+        />
+
+        <div className="col-span-2"> 🤑 Who is paying the bill?</div>
+        <select
+          name=""
+          id=""
+          className="bg-white text-gray-900">
+          <option value="You">You</option>
+          <option value="Rafia">Rafia</option>
+        </select>
+
+        <div className="col-span-2"></div>
+        <button className="bg-orange-400 font-semibold rounded-2xl px-5 cursor-pointer py-1">
+          Split Bill
+        </button>
+      </form>
+    </div>
+  )
+}
