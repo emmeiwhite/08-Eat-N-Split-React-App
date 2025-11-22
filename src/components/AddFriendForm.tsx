@@ -1,18 +1,31 @@
 import { useState } from 'react'
+import type { FriendType } from '../App'
 
-export default function AddFriendForm() {
+type AddFriendFormProps = {
+  addFriend: (friend: FriendType) => void
+}
+export default function AddFriendForm({ addFriend }: AddFriendFormProps) {
   // Local state can manage the toggling of Form and Button
 
   const [isFormOpen, setIsFormOpen] = useState(false)
 
-  //   function handleFormToggle(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
-  //     e.preventDefault()
-  //     setIsFormOpen(prev => !prev)
-  //   }
+  const [friendName, setFriendName] = useState('')
+  const [img, setImg] = useState('https://i.pravatar.cc/100')
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleAddForm(e: React.FormEvent) {
     e.preventDefault()
 
+    if (!friendName.trim() || !img.trim()) return
+
+    const friend = {
+      friendName,
+      img
+    }
+
+    // Calling the addFriend() method being passed as prop, to add the friend to the list in the Parent
+    addFriend(friend)
+
+    setFriendName('')
     setIsFormOpen(false)
   }
 
@@ -21,7 +34,7 @@ export default function AddFriendForm() {
       {isFormOpen ? (
         <form
           className="bg-amber-200 px-4 py-2 mt-5 flex flex-col gap-4 transition-all duration-300 ease-in"
-          onSubmit={handleSubmit}>
+          onSubmit={handleAddForm}>
           <div className="flex items-center gap-2">
             <label
               htmlFor=""
@@ -33,6 +46,8 @@ export default function AddFriendForm() {
             <input
               type="text"
               className="bg-white text-gray-900"
+              value={friendName}
+              onChange={e => setFriendName(e.target.value)}
             />
           </div>
 
@@ -47,13 +62,16 @@ export default function AddFriendForm() {
             <input
               type="text"
               className="bg-white text-gray-900"
+              value={img}
+              onChange={e => setImg(e.target.value)}
             />
           </div>
 
           <div className="flex justify-end">
             <button
-              type="submit"
-              className="bg-orange-400 rounded-2xl px-4 py-1 text-center min-w-25 cursor-pointer">
+              type="button"
+              className="bg-orange-400 rounded-2xl px-4 py-1 text-center min-w-25 cursor-pointer"
+              onClick={handleAddForm}>
               Add
             </button>
           </div>

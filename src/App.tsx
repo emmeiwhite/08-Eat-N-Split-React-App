@@ -1,8 +1,22 @@
+import { useState } from 'react'
 import AddFriendForm from './components/AddFriendForm'
 import FriendList from './components/FriendList'
 import SplitWithFriendForm from './components/SplitWithFriendForm'
 
+export type FriendType = {
+  friendName: string
+  img: string
+}
+
 function App() {
+  // Since from the list the selected items details are used in SplitWithFriendForm, we better keep our friend list state already lifted up to have more control on children and calculations to make
+
+  const [friends, setFriends] = useState<FriendType[]>([])
+
+  function addFriend(friend: FriendType) {
+    setFriends([...friends, friend])
+  }
+
   return (
     <section className="min-h-screen flex items-center justify-center p-6">
       <main className="w-full flex gap-5 max-w-5xl">
@@ -10,7 +24,7 @@ function App() {
           {/* List of Friends */}
           <FriendList />
           {/* Form To Add Friend  */}
-          <AddFriendForm />
+          <AddFriendForm addFriend={addFriend} />
         </div>
 
         {/* SplitWithFriendForm */}
