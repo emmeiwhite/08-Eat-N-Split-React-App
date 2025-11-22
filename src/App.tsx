@@ -56,8 +56,14 @@ function App() {
   }
 
   // Here, again bevaior flow is child ---> parent
-  function onBillSubmit(friend: FriendType) {
-    console.log(friend)
+  function onBillSubmit(updatedFriend: FriendType) {
+    console.log(updatedFriend)
+
+    /** With map, we'll only update the friend in the friendlist with whom we had a meal and splitted amounts */
+
+    const updatedFriendsArr = friends.map(fr => (fr.id === updatedFriend.id ? updatedFriend : fr))
+
+    setFriends(updatedFriendsArr)
   }
 
   return (
