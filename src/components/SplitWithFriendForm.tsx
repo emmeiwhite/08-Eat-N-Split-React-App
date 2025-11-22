@@ -7,9 +7,10 @@ export default function SplitWithFriendForm({ friendSelected }: { friendSelected
   const [friendExpense, setFriendExpense] = useState<number>()
 
   function handleYourExpense(e: React.ChangeEvent<HTMLInputElement>) {
-    setYourExpense(Number(e.target.value))
+    const value = Number(e.target.value)
+    setYourExpense(value)
 
-    setFriendExpense(Number(billValue) - Number(yourExpense))
+    setFriendExpense(Number(billValue) - value)
   }
   return (
     <div className="max-w-3/5 bg-amber-200 py-3 px-6">
