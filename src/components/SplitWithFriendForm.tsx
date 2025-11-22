@@ -31,8 +31,8 @@ export default function SplitWithFriendForm({
 
     const updatedBalance =
       payer === 'you'
-        ? friendSelected.balance + friendExpense
-        : friendSelected.balance - friendExpense // friend owes you
+        ? friendSelected.balance - friendExpense // friend owes you + means friend has to pay. For example (+30 means friend owes me 30 rupees)
+        : friendSelected.balance + yourExpense
 
     const udpatedFriend = {
       ...friendSelected,

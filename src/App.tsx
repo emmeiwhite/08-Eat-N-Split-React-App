@@ -55,9 +55,11 @@ function App() {
     setFriendSelected(friend)
   }
 
+  // Here, again bevaior flow is child ---> parent
   function onBillSubmit(friend: FriendType) {
     console.log(friend)
   }
+
   return (
     <section className="min-h-screen flex items-center justify-center p-6">
       <main className="w-full flex gap-5 max-w-5xl">
