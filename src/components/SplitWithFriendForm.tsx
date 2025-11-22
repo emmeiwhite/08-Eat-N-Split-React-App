@@ -1,7 +1,11 @@
-export default function SplitWithFriendForm() {
+import type { FriendType } from '../App'
+
+export default function SplitWithFriendForm({ friendSelected }: { friendSelected: FriendType }) {
   return (
     <div className="max-w-3/5 bg-amber-200 py-3 px-6">
-      <h3 className="text-2xl font-semibold text-center mb-4">Split the bill with you and Rafia</h3>
+      <h3 className="text-2xl font-semibold text-center mb-4">
+        Split the bill with you and {friendSelected.friendName || 'John'}
+      </h3>
 
       <form className="grid grid-cols-3 gap-y-6">
         <div className="col-span-2">💰 Bill Value</div>
