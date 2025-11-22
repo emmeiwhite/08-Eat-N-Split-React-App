@@ -1,10 +1,20 @@
 import { useState } from 'react'
 import type { FriendType } from '../App'
 
-export default function SplitWithFriendForm({ friendSelected }: { friendSelected: FriendType }) {
+type SplitWithFriendFormType = {
+  friendSelected: FriendType
+
+  onBillSubmit: (friend: FriendType) => void
+}
+
+export default function SplitWithFriendForm({
+  friendSelected,
+  onBillSubmit
+}: SplitWithFriendFormType) {
   const [billValue, setBillValue] = useState<string>('')
   const [yourExpense, setYourExpense] = useState<number>()
   const [friendExpense, setFriendExpense] = useState<number>()
+  const [payer, setPayer] = useState<string>('you')
 
   function handleYourExpense(e: React.ChangeEvent<HTMLInputElement>) {
     const value = Number(e.target.value)
@@ -12,13 +22,35 @@ export default function SplitWithFriendForm({ friendSelected }: { friendSelected
 
     setFriendExpense(Number(billValue) - value)
   }
+
+  /** Once the form is submitted, we will send the updated Friend details to the App with onBillSubmit */
+  function handleBillSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    if (!yourExpense || !friendExpense || !billValue || !payer) return
+
+    const updatedBalance =
+      payer === 'you'
+        ? friendSelected.balance + friendExpense
+        : friendSelected.balance - friendExpense // friend owes you
+
+    const udpatedFriend = {
+      ...friendSelected,
+      balance: updatedBalance
+    }
+
+    onBillSubmit(udpatedFriend)
+  }
+
   return (
     <div className="max-w-3/5 bg-amber-200 py-3 px-6">
       <h3 className="text-2xl font-semibold text-center mb-4">
         Split the bill with you and {friendSelected.friendName || 'John'}
       </h3>
 
-      <form className="grid grid-cols-3 gap-y-6">
+      <form
+        className="grid grid-cols-3 gap-y-6"
+        onSubmit={handleBillSubmit}>
         <div className="col-span-2">💰 Bill Value</div>
         <input
           type="text"
@@ -41,9 +73,11 @@ export default function SplitWithFriendForm({ friendSelected }: { friendSelected
         />
 
         <div className="col-span-2"> 🤑 Who is paying the bill?</div>
-        <select className="bg-white text-gray-900">
-          <option value="You">You</option>
-          <option value="Rafia">Rafia</option>
+        <select
+          className="bg-white text-gray-900"
+          onChange={e => setPayer(e.target.value)}>
+          <option value="you">You</option>
+          <option value="friend">{friendSelected.friendName}</option>
         </select>
 
         <div className="col-span-2"></div>

@@ -27,6 +27,7 @@ export type FriendType = {
   balance: number
 }
 
+export type CustomPayer = 'you' | 'friend'
 function App() {
   // Since from the list the selected items details are used in SplitWithFriendForm, we better keep our friend list state already lifted up to have more control on children and calculations to make
 
@@ -54,6 +55,9 @@ function App() {
     setFriendSelected(friend)
   }
 
+  function onBillSubmit(friend: FriendType) {
+    console.log(friend)
+  }
   return (
     <section className="min-h-screen flex items-center justify-center p-6">
       <main className="w-full flex gap-5 max-w-5xl">
@@ -68,7 +72,10 @@ function App() {
         </div>
 
         {/* SplitWithFriendForm */}
-        <SplitWithFriendForm friendSelected={friendSelected} />
+        <SplitWithFriendForm
+          friendSelected={friendSelected}
+          onBillSubmit={onBillSubmit}
+        />
       </main>
     </section>
   )
