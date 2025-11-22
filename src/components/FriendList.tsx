@@ -1,16 +1,17 @@
+import type { FriendType } from '../App'
 import FriendCard from './FriendCard'
 
-export default function FriendList() {
+export default function FriendList({ friends }: { friends: FriendType[] }) {
   return (
-    <div>
-      {/* Friend */}
-      <FriendCard />
+    <div className="flex flex-col gap-4">
+      {friends.map(friend => (
+        <FriendCard
+          key={friend.friendName}
+          friend={friend}
+        />
+      ))}
 
       {/* Friend */}
-      <FriendCard />
-
-      {/* Friend */}
-      <FriendCard />
     </div>
   )
 }

@@ -20,9 +20,9 @@ function App() {
   return (
     <section className="min-h-screen flex items-center justify-center p-6">
       <main className="w-full flex gap-5 max-w-5xl">
-        <div className="max-w-1/3 w-full">
+        <div className="max-w-2/5 w-full">
           {/* List of Friends */}
-          <FriendList />
+          <FriendList friends={friends} />
           {/* Form To Add Friend  */}
           <AddFriendForm addFriend={addFriend} />
         </div>

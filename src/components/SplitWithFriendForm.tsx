@@ -1,6 +1,6 @@
 export default function SplitWithFriendForm() {
   return (
-    <div className="min-w-2/3 bg-amber-200 py-3 px-6">
+    <div className="max-w-3/5 bg-amber-200 py-3 px-6">
       <h3 className="text-2xl font-semibold text-center mb-4">Split the bill with you and Rafia</h3>
 
       <form className="grid grid-cols-3 gap-y-6">

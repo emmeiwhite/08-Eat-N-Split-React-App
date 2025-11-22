@@ -45,7 +45,7 @@ export default function AddFriendForm({ addFriend }: AddFriendFormProps) {
 
             <input
               type="text"
-              className="bg-white text-gray-900"
+              className="bg-white text-gray-900 px-2 py-1"
               value={friendName}
               onChange={e => setFriendName(e.target.value)}
             />
@@ -61,7 +61,7 @@ export default function AddFriendForm({ addFriend }: AddFriendFormProps) {
 
             <input
               type="text"
-              className="bg-white text-gray-900"
+              className="bg-white text-gray-900 px-2 py-1"
               value={img}
               onChange={e => setImg(e.target.value)}
             />
@@ -69,9 +69,8 @@ export default function AddFriendForm({ addFriend }: AddFriendFormProps) {
 
           <div className="flex justify-end">
             <button
-              type="button"
-              className="bg-orange-400 rounded-2xl px-4 py-1 text-center min-w-25 cursor-pointer"
-              onClick={handleAddForm}>
+              type="submit"
+              className="bg-orange-400 rounded-2xl px-4 py-1 text-center min-w-25 cursor-pointer">
               Add
             </button>
           </div>
