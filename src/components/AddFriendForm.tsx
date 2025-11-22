@@ -18,8 +18,10 @@ export default function AddFriendForm({ addFriend }: AddFriendFormProps) {
     if (!friendName.trim() || !img.trim()) return
 
     const friend = {
+      id: Math.random() * 20000,
       friendName,
-      img
+      img,
+      balance: 0
     }
 
     // Calling the addFriend() method being passed as prop, to add the friend to the list in the Parent

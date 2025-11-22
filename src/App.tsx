@@ -3,9 +3,28 @@ import AddFriendForm from './components/AddFriendForm'
 import FriendList from './components/FriendList'
 import SplitWithFriendForm from './components/SplitWithFriendForm'
 
+/**
+ * MENTAL MODEL:
+🔥 Why store balance in the friends list state?
+Imagine:
+
+You split a bill
+
+Then select a different friend
+
+Then come back again later
+
+The updated balance must still be there
+
+So balance must live where the friend list lives:
+➡️ in App.tsx state
+ * 
+ */
 export type FriendType = {
+  id: number
   friendName: string
   img: string
+  balance: number
 }
 
 function App() {
@@ -13,13 +32,17 @@ function App() {
 
   const [friends, setFriends] = useState<FriendType[]>([
     {
+      id: 1,
       friendName: 'Mr. Rouf',
-      img: 'https://i.pravatar.cc/100'
+      img: 'https://i.pravatar.cc/100',
+      balance: 0
     }
   ])
   const [friendSelected, setFriendSelected] = useState<FriendType>({
+    id: 0,
     friendName: '',
-    img: ''
+    img: '',
+    balance: 0
   })
 
   function addFriend(friend: FriendType) {
