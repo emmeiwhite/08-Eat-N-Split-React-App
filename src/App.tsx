@@ -31,14 +31,7 @@ export type CustomPayer = 'you' | 'friend'
 function App() {
   // Since from the list the selected items details are used in SplitWithFriendForm, we better keep our friend list state already lifted up to have more control on children and calculations to make
 
-  const [friends, setFriends] = useState<FriendType[]>([
-    {
-      id: 1,
-      friendName: 'Mr. Rouf',
-      img: 'https://i.pravatar.cc/100',
-      balance: 0
-    }
-  ])
+  const [friends, setFriends] = useState<FriendType[]>([])
   const [friendSelected, setFriendSelected] = useState<FriendType>({
     id: 0,
     friendName: '',
@@ -80,10 +73,15 @@ function App() {
         </div>
 
         {/* SplitWithFriendForm */}
-        <SplitWithFriendForm
-          friendSelected={friendSelected}
-          onBillSubmit={onBillSubmit}
-        />
+
+        {friendSelected.friendName ? (
+          <SplitWithFriendForm
+            friendSelected={friendSelected}
+            onBillSubmit={onBillSubmit}
+          />
+        ) : (
+          ''
+        )}
       </main>
     </section>
   )

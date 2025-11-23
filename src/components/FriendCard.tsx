@@ -3,7 +3,6 @@ import type { FriendType } from '../App'
 type FriendProps = {
   friend: FriendType
   handleFriendSelected: (friend: FriendType) => void
-  balance: number
 }
 
 export default function FriendCard({ friend, handleFriendSelected }: FriendProps) {

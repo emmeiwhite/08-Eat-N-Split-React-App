@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FriendType } from '../App'
 
 type SplitWithFriendFormType = {
-  friendSelected: FriendType
+  friendSelected: FriendType | null
 
   onBillSubmit: (friend: FriendType) => void
 }
@@ -27,7 +27,7 @@ export default function SplitWithFriendForm({
   function handleBillSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
 
-    if (!yourExpense || !friendExpense || !billValue || !payer) return
+    if (!friendSelected || !yourExpense || !friendExpense || !billValue || !payer) return
 
     const updatedBalance =
       payer === 'you'
@@ -45,7 +45,7 @@ export default function SplitWithFriendForm({
   return (
     <div className="max-w-3/5 bg-amber-200 py-3 px-6">
       <h3 className="text-2xl font-semibold text-center mb-4">
-        Split the bill with you and {friendSelected.friendName || 'John'}
+        Split the bill with you and {friendSelected?.friendName || 'John'}
       </h3>
 
       <form
@@ -65,7 +65,7 @@ export default function SplitWithFriendForm({
           onChange={handleYourExpense}
         />
 
-        <div className="col-span-2">🧍‍♂️ {friendSelected.friendName} Expense</div>
+        <div className="col-span-2">🧍‍♂️ {friendSelected?.friendName} Expense</div>
         <input
           type="text"
           className="bg-white text-gray-900 px-3 py-1"
@@ -77,7 +77,7 @@ export default function SplitWithFriendForm({
           className="bg-white text-gray-900"
           onChange={e => setPayer(e.target.value)}>
           <option value="you">You</option>
-          <option value="friend">{friendSelected.friendName}</option>
+          <option value="friend">{friendSelected?.friendName}</option>
         </select>
 
         <div className="col-span-2"></div>
